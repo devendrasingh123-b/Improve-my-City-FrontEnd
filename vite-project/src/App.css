@@ -1,0 +1,105 @@
+/* ===== SOFT DARK MODE ===== */
+body.dark {
+  background: #181c24;          /* dark blue-grey */
+  color: #e6e9f0;
+}
+
+/* 🌈 NEON ACCENT COLOR (GLOBAL USE) */
+:root {
+  --neon: #6cf2c2;              /* light neon mint */
+  --neon-blue: #6aa9ff;
+}
+
+/* ===== NAVBAR ===== */
+body.dark .navbar {
+  background: #1f2530;
+  box-shadow: 0 2px 12px rgba(108, 242, 194, 0.12);
+  border-bottom: 1px solid rgba(108,242,194,0.15);
+}
+
+body.dark .nav-links li {
+  color: #d7dbf0;
+}
+
+body.dark .nav-links li:hover {
+  background: rgba(108,242,194,0.12);
+  color: var(--neon);
+}
+
+/* 🔔 ICONS / BUTTONS */
+body.dark button,
+body.dark .icon-btn {
+  background: #262c3a;
+  color: var(--neon);
+  border: 1px solid rgba(108,242,194,0.25);
+}
+
+body.dark button:hover {
+  background: rgba(108,242,194,0.15);
+}
+
+/* ===== ISSUE CARDS ===== */
+body.dark .issue-card {
+  background: #202636;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  border: 1px solid rgba(108,242,194,0.12);
+}
+
+body.dark .status.pending {
+  background: linear-gradient(135deg, #ffb347, #ffcc33);
+}
+
+body.dark .status.completed {
+  background: linear-gradient(135deg, #6cf2c2, #3ed6a1);
+}
+
+body.dark .status.inprogress {
+  background: linear-gradient(135deg, #6aa9ff, #4f7dff);
+}
+
+/* ===== MODAL ===== */
+body.dark .modal-box {
+  background: #1e2433;
+  border: 1px solid rgba(108,242,194,0.18);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+}
+
+body.dark .close-btn {
+  color: var(--neon);
+}
+
+/* ===== OVERLAY ===== */
+body.dark .nav-overlay {
+  background: rgba(20, 24, 35, 0.7);
+}
+
+/* ✨ NEON TEXT (OPTIONAL CLASS) */
+.neon-text {
+  color: var(--neon);
+  text-shadow: 0 0 8px rgba(108,242,194,0.6);
+}
+
+
+.issue-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.issue-card:hover {
+  transform: translateY(-6px);
+}
+
+
+.notification-item {
+  animation: fadeSlide 0.4s ease;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

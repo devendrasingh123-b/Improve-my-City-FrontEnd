@@ -1,0 +1,236 @@
+:root {
+  --saffron: #ff9933;
+  --white: #ffffff;
+  --green: #138808;
+  --navy: #000080;
+  --light-gray: #f3f4f6;
+}
+
+/* ================== MAIN LAYOUT ================== */
+.auth-container {
+  min-height: 100vh;
+  background: linear-gradient(
+    180deg,
+    var(--saffron) 0%,
+    var(--white) 50%,
+    var(--green) 100%
+  );
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* ⭐ Form Card */
+.auth-card {
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 420px;
+  padding: 32px 28px;
+  overflow: hidden; /* ⭐ Fix #1 */
+}
+
+
+/* Title */
+.auth-title {
+  color: var(--navy);
+  font-size: 1.8rem;
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+/* ================== FORM ================== */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;          /* ⭐ Fix #2 */
+  box-sizing: border-box;
+}
+
+.auth-form label {
+  font-weight: 600;
+  color: var(--navy);
+  font-size: 0.9rem;
+}
+
+.auth-form input,
+.auth-form select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s ease;
+  width: 100%;              /* ✅ small screens me full width */
+  max-width: 100%;  
+  box-sizing: border-box;   /* ✅ overflow avoid */
+}
+
+.auth-form input:focus,
+.auth-form select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 5px rgba(19, 136, 8, 0.3);
+}
+
+/* ================== BUTTONS ================== */
+.btn {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  width: 100%;             /* ✅ primary, google, github = full width on mobile */
+  box-sizing: border-box;
+}
+
+.primary-btn {
+  background-color: var(--navy);
+  color: white;
+}
+
+.primary-btn:hover {
+  background-color: #0b1b69;
+}
+
+/* ================== OAUTH BUTTONS ================== */
+.oauth-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* ✅ make individual oauth buttons responsive */
+.oauth-buttons .btn {
+  flex: 1 1 48%;
+  min-width: 140px;
+}
+
+.icon {
+  margin-right: 8px;
+  font-size: 1.2rem;
+  vertical-align: middle;
+}
+
+.google-btn {
+  background-color: #db4437;
+  color: white;
+}
+
+.google-btn:hover {
+  background-color: #c5392e;
+}
+
+.github-btn {
+  background-color: #333;
+  color: white;
+}
+
+.github-btn:hover {
+  background-color: #000;
+}
+
+/* Divider text */
+.divider {
+  text-align: center;
+  margin: 14px 0;
+  color: #333;
+  font-weight: 600;
+}
+
+/* Switch login <-> signup text */
+.switch-text {
+  text-align: center;
+  margin-top: 12px;
+  color: #222;
+  font-size: 0.9rem;
+}
+
+.switch-text a {
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.switch-text a:hover {
+  text-decoration: underline;
+}
+
+/* ================== FORGOT PASSWORD LINK ================== */
+.link-btn {
+  background: none;
+  border: none;
+  color: #2563eb;
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 6px 0;
+  margin-top: 4px;
+  transition: 0.2s;
+  text-align: right;     /* ✅ right side align inside form */
+  width: 100%;
+}
+
+.link-btn:hover {
+  color: #1e3a8a;
+}
+
+/* ================== RESPONSIVE ================== */
+@media (max-width: 500px) {
+  .auth-container {
+    padding: 12px;
+  }
+
+  .auth-card {
+    padding: 22px 18px;
+    border-radius: 12px;
+  }
+
+  .auth-title {
+    font-size: 1.5rem;
+    margin-bottom: 16px;
+  }
+
+  .oauth-buttons {
+    flex-direction: column;
+  }
+
+  .oauth-buttons .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .auth-card {
+    padding: 18px 14px;
+  }
+
+  .auth-title {
+    font-size: 1.3rem;
+  }
+
+  .auth-form label {
+    font-size: 0.8rem;
+  }
+
+  .auth-form input,
+  .auth-form select {
+    font-size: 13px;
+    padding: 8px;
+  }
+}
+
+
+
+/* 🔒 Disabled link (ID already created) */
+.disabled-link {
+  opacity: 0.5;
+  pointer-events: none;
+  cursor: default;
+}

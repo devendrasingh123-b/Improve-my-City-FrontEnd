@@ -1,0 +1,74 @@
+.footer {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  background: #ffffff;
+  border-top: 1px solid #e5e7eb;
+  padding: 10px 14px;
+  z-index: 1000;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* 🔗 Links container */
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;              /* ✅ important */
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+/* 🔗 Individual link */
+.footer-links span {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: background 0.3s, color 0.3s;
+  white-space: nowrap;          /* ✅ text break nahi hoga */
+}
+
+.footer-links span:hover {
+  background: rgba(0, 123, 255, 0.12);
+  color: #007bff;
+}
+
+/* ❤️ Credit */
+.footer-credit {
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+}
+
+/* 📱 Mobile Optimization */
+@media (max-width: 600px) {
+  .footer-links {
+    gap: 8px;
+  }
+
+  .footer-links span {
+    font-size: 13px;
+    padding: 5px 8px;
+  }
+}
+
+/* 🌙 Dark mode support (optional, safe) */
+body.dark .footer {
+  background: #1e1e1e;
+  border-top: 1px solid #333;
+}
+
+body.dark .footer-links span {
+  color: #ddd;
+}
+
+body.dark .footer-links span:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #4ea1ff;
+}
+
+body.dark .footer-credit {
+  color: #aaa;
+}
